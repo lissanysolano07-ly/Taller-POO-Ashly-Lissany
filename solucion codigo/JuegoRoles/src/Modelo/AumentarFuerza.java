@@ -11,18 +11,19 @@ package Modelo;
         this.bonusAtaque = bonus;
     }
 
-    @Override
+     @Override
     public void aplicar(Personajes personaje) {
+       
         if (!aplicado && turnosRestantes > 0) {
             System.out.println("  [FUERZA+] " + personaje.getNombre() + " gana +" + bonusAtaque + " de ataque!");
             personaje.modificarAtaque(bonusAtaque);
             aplicado = true;
         }
         turnosRestantes--;
-
-        if (haTerminado() && aplicado) {
+        if (haTerminado() && aplicado && turnosRestantes < -1) {
             System.out.println("  [FUERZA+] El bonus de ataque de " + personaje.getNombre() + " ha expirado.");
             personaje.modificarAtaque(-bonusAtaque);
+            aplicado = false;
         }
     }
 

@@ -99,9 +99,10 @@ public void modificarAtaque(int cantidad) {
         defensa += 3;
     }
 
-    public void restaurarVida() {
-
+   public void restaurarVida() {
         vida = vidaBase + ((nivel - 1) * 20);
+        estados.clear(); 
+        System.out.println(" Estados de " + nombre + " limpiados para la nueva batalla.");
     }
     public void equiparArma(Arma arma){
     this.arma = arma;
